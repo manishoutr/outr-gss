@@ -1,0 +1,330 @@
+{
+ "tournament": "Sample Tournament 2026",
+ "organizer": "OUTR GSS demo data",
+ "pools": {
+  "A": [
+   "Team Alpha",
+   "Team Beta",
+   "Team Gamma"
+  ],
+  "B": [
+   "Team Delta",
+   "Team Epsilon",
+   "Team Zeta"
+  ]
+ },
+ "teams": [
+  {
+   "id": "team-alpha",
+   "name": "Team Alpha",
+   "pool": "A",
+   "logo": "",
+   "squad": [
+    {
+     "name": "Player Alpha 1",
+     "role": "Batsman"
+    },
+    {
+     "name": "Player Alpha 2",
+     "role": "Bowler"
+    },
+    {
+     "name": "Player Alpha 3",
+     "role": "All-rounder"
+    },
+    {
+     "name": "Player Alpha 4",
+     "role": "Wicket-keeper"
+    },
+    {
+     "name": "Player Alpha 5",
+     "role": "Batsman"
+    },
+    {
+     "name": "Player Alpha 6",
+     "role": "Bowler"
+    },
+    {
+     "name": "Player Alpha 7",
+     "role": "All-rounder"
+    },
+    {
+     "name": "Player Alpha 8",
+     "role": "Wicket-keeper"
+    },
+    {
+     "name": "Player Alpha 9",
+     "role": "Batsman"
+    },
+    {
+     "name": "Player Alpha 10",
+     "role": "Bowler"
+    },
+    {
+     "name": "Player Alpha 11",
+     "role": "All-rounder"
+    }
+   ]
+  },
+  {
+   "id": "team-beta",
+   "name": "Team Beta",
+   "pool": "A",
+   "logo": "",
+   "squad": [
+    {
+     "name": "Player Beta 1",
+     "role": "Batsman"
+    },
+    {
+     "name": "Player Beta 2",
+     "role": "Bowler"
+    },
+    {
+     "name": "Player Beta 3",
+     "role": "All-rounder"
+    },
+    {
+     "name": "Player Beta 4",
+     "role": "Wicket-keeper"
+    },
+    {
+     "name": "Player Beta 5",
+     "role": "Batsman"
+    },
+    {
+     "name": "Player Beta 6",
+     "role": "Bowler"
+    },
+    {
+     "name": "Player Beta 7",
+     "role": "All-rounder"
+    },
+    {
+     "name": "Player Beta 8",
+     "role": "Wicket-keeper"
+    },
+    {
+     "name": "Player Beta 9",
+     "role": "Batsman"
+    },
+    {
+     "name": "Player Beta 10",
+     "role": "Bowler"
+    },
+    {
+     "name": "Player Beta 11",
+     "role": "All-rounder"
+    }
+   ]
+  },
+  {
+   "id": "team-gamma",
+   "name": "Team Gamma",
+   "pool": "A",
+   "logo": "",
+   "squad": [
+    {
+     "name": "Player Gamma 1",
+     "role": "Batsman"
+    },
+    {
+     "name": "Player Gamma 2",
+     "role": "Bowler"
+    },
+    {
+     "name": "Player Gamma 3",
+     "role": "All-rounder"
+    },
+    {
+     "name": "Player Gamma 4",
+     "role": "Wicket-keeper"
+    },
+    {
+     "name": "Player Gamma 5",
+     "role": "Batsman"
+    },
+    {
+     "name": "Player Gamma 6",
+     "role": "Bowler"
+    },
+    {
+     "name": "Player Gamma 7",
+     "role": "All-rounder"
+    },
+    {
+     "name": "Player Gamma 8",
+     "role": "Wicket-keeper"
+    },
+    {
+     "name": "Player Gamma 9",
+     "role": "Batsman"
+    },
+    {
+     "name": "Player Gamma 10",
+     "role": "Bowler"
+    },
+    {
+     "name": "Player Gamma 11",
+     "role": "All-rounder"
+    }
+   ]
+  },
+  {
+   "id": "team-delta",
+   "name": "Team Delta",
+   "pool": "B",
+   "logo": "",
+   "squad": [
+    {
+     "name": "Player Delta 1",
+     "role": "Batsman"
+    },
+    {
+     "name": "Player Delta 2",
+     "role": "Bowler"
+    },
+    {
+     "name": "Player Delta 3",
+     "role": "All-rounder"
+    },
+    {
+     "name": "Player Delta 4",
+     "role": "Wicket-keeper"
+    },
+    {
+     "name": "Player Delta 5",
+     "role": "Batsman"
+    },
+    {
+     "name": "Player Delta 6",
+     "role": "Bowler"
+    },
+    {
+     "name": "Player Delta 7",
+     "role": "All-rounder"
+    },
+    {
+     "name": "Player Delta 8",
+     "role": "Wicket-keeper"
+    },
+    {
+     "name": "Player Delta 9",
+     "role": "Batsman"
+    },
+    {
+     "name": "Player Delta 10",
+     "role": "Bowler"
+    },
+    {
+     "name": "Player Delta 11",
+     "role": "All-rounder"
+    }
+   ]
+  },
+  {
+   "id": "team-epsilon",
+   "name": "Team Epsilon",
+   "pool": "B",
+   "logo": "",
+   "squad": [
+    {
+     "name": "Player Epsilon 1",
+     "role": "Batsman"
+    },
+    {
+     "name": "Player Epsilon 2",
+     "role": "Bowler"
+    },
+    {
+     "name": "Player Epsilon 3",
+     "role": "All-rounder"
+    },
+    {
+     "name": "Player Epsilon 4",
+     "role": "Wicket-keeper"
+    },
+    {
+     "name": "Player Epsilon 5",
+     "role": "Batsman"
+    },
+    {
+     "name": "Player Epsilon 6",
+     "role": "Bowler"
+    },
+    {
+     "name": "Player Epsilon 7",
+     "role": "All-rounder"
+    },
+    {
+     "name": "Player Epsilon 8",
+     "role": "Wicket-keeper"
+    },
+    {
+     "name": "Player Epsilon 9",
+     "role": "Batsman"
+    },
+    {
+     "name": "Player Epsilon 10",
+     "role": "Bowler"
+    },
+    {
+     "name": "Player Epsilon 11",
+     "role": "All-rounder"
+    }
+   ]
+  },
+  {
+   "id": "team-zeta",
+   "name": "Team Zeta",
+   "pool": "B",
+   "logo": "",
+   "squad": [
+    {
+     "name": "Player Zeta 1",
+     "role": "Batsman"
+    },
+    {
+     "name": "Player Zeta 2",
+     "role": "Bowler"
+    },
+    {
+     "name": "Player Zeta 3",
+     "role": "All-rounder"
+    },
+    {
+     "name": "Player Zeta 4",
+     "role": "Wicket-keeper"
+    },
+    {
+     "name": "Player Zeta 5",
+     "role": "Batsman"
+    },
+    {
+     "name": "Player Zeta 6",
+     "role": "Bowler"
+    },
+    {
+     "name": "Player Zeta 7",
+     "role": "All-rounder"
+    },
+    {
+     "name": "Player Zeta 8",
+     "role": "Wicket-keeper"
+    },
+    {
+     "name": "Player Zeta 9",
+     "role": "Batsman"
+    },
+    {
+     "name": "Player Zeta 10",
+     "role": "Bowler"
+    },
+    {
+     "name": "Player Zeta 11",
+     "role": "All-rounder"
+    }
+   ]
+  }
+ ]
+}

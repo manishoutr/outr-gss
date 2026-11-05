@@ -1,0 +1,3 @@
+export const COMMUNITY_POLICY=Object.freeze({sender:'OUTR GSS',interruption:'resume_saved_score',pauseRoles:['admin','master'],voters:['student','teacher'],votesPerAccount:1,historyRetention:'forever'});
+export function eligibleVoter(auth){return !!(auth&&auth.role==='spectator'&&auth.user&&auth.user.approved===true&&auth.user.username&&auth.user.profile&&['student','teacher'].includes(auth.user.profile.kind));}
+export function brandedNotification(payload){return {...payload,sender:COMMUNITY_POLICY.sender,title:COMMUNITY_POLICY.sender,body:[payload.title,payload.body].filter(Boolean).join(' - ')};}

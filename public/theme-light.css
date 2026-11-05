@@ -1,0 +1,127 @@
+/* OUTR GSS light theme - Indigo Stadium Hero day identity (cream).
+   Approved palette: indigo-cream (user saw preview 16:39, "keep light and dark both" 16:40).
+   Loaded after theme-dark.css; activates when <html class="light"> is set by the
+   early theme script. Light is the default (user steering 2026-11-03): the class is
+   added unless an explicit gss-theme=dark choice exists on this device. */
+html.light {
+  --navy:#faf7f0; --navy2:#ffffff; --gold:#443d8f; --gold2:#37317a;
+  --ink:#22262b; --dim:#5a6270; --red:#c0392b;
+  --card:#ffffff; --line:#e3e6ea; --line2:#e6e8eb; --text:#22262b;
+  --muted:#6b7280; --onaccent:#ffffff; --goldring:rgba(68,61,143,.4);
+}
+html.light body {
+  background: linear-gradient(180deg, #ece8f6 0%, #faf7f0 420px);
+  background-attachment: fixed;
+  color: var(--ink);
+}
+html.light h1.brand, html.light .topbar h1 { color: var(--gold); }
+html.light h1.brand span, html.light .topbar h1 .dim { color: var(--ink); }
+html.light .card, html.light .status, html.light .players { background: #fff; border: 1px solid #e6e8eb; box-shadow: 0 1px 3px rgba(20,24,30,.07); }
+html.light input, html.light textarea, html.light select { background: #fff; border: 1px solid #d8dde6; color: var(--ink); }
+html.light input:focus, html.light textarea:focus, html.light select:focus { outline: 2px solid rgba(68,61,143,.35); }
+html.light button:focus-visible, html.light a:focus-visible, html.light [tabindex]:focus-visible { outline: 2px solid rgba(68,61,143,.5); outline-offset: 1px; }
+html.light .primary { background: linear-gradient(180deg, #4f48a8 0%, #443d8f 60%, #37317a 100%); color: #fff; }
+html.light .pbtn { background: linear-gradient(180deg, #4f48a8 0%, #443d8f 60%, #37317a 100%); color: #fff; }
+html.light .pbtn:active { background: #37317a; }
+html.light .pbtn.x { background: #f2effa; color: var(--ink); border: 1px solid #ddd8ec; }
+html.light .pbtn.six { background: #2e7d32; color: #fff; }
+html.light .pbtn.out { background: #c0392b; color: #fff; }
+html.light .pbtn.undo { background: transparent; color: var(--dim); border: 1px dashed #d8dde6; }
+html.light .tabs button { background: #f2effa; color: var(--dim); border: 1px solid #e4e0f2; }
+html.light .tabs button.on, html.light .tabs button.tab.sel { background: linear-gradient(180deg,#4f48a8,#443d8f); color: #fff; }
+html.light .chip { background: #f2effa; border: 1px solid #e4e0f2; color: var(--ink); }
+html.light .chip.w { background: #c0392b; border-color: #c0392b; color: #fff; }
+html.light .s-chase { color: var(--gold); }
+html.light .prow.strike { color: var(--gold); }
+html.light .err { background: #fdecec; color: #a3271b; border: 1px solid #f0b8b0; }
+html.light .ok { background: #e9f8ef; color: #1e7a45; border: 1px solid #b7e2c7; }
+html.light .warn { color: #a3620a; }
+html.light .sheet { background: #fdfbf7; border: 1px solid #e3e6ea; }
+html.light .sheet-bg { background: rgba(30,27,48,.45); }
+html.light .step { background: #f2effa; border-color: #e4e0f2; color: var(--dim); }
+html.light .step.on { background: var(--gold); border-color: var(--gold); color: #fff; }
+html.light .step.done { background: #e9f8ef; border-color: #57a773; color: #1e7a45; }
+html.light .stepline { background: #e4e0f2; }
+html.light .xirow { background: #fff; border: 1px solid #e6e8eb; color: var(--ink); }
+html.light .xirow.on { border-color: var(--gold); background: rgba(68,61,143,.07); }
+html.light .xicount, html.light .xicheck { color: var(--gold); }
+html.light .side-name { color: var(--gold); }
+html.light .row button, html.light .row select { background: #f2effa; color: var(--ink); border: 1px solid #e4e0f2; }
+html.light .row button.primary { background: linear-gradient(180deg,#4f48a8,#443d8f); color: #fff; border: none; }
+html.light .pill { background: #f2effa; border: 1px solid #e4e0f2; color: var(--ink); }
+html.light .ghost { color: var(--dim); border: 1px solid #d8dde6; }
+html.light .ghost.danger { background:#fdecea; color: #a3271b; border-color: #e3aca3; }
+html.light .pbtn.undo { color: var(--ink); border: 1px solid #d8dde6; background: #f2effa; }
+html.light a { color: var(--gold); }
+/* status text contrast on cream */
+html.light body .lc-conn.ok, html.light body .lc-fresh { color: #1e7a45; }
+html.light body .lc-conn.bad, html.light body .lc-stale { color: #a3620a; }
+html.light body span.ok { color: #1e7a45; }
+html.light body .warn { color: #a3620a; }
+html.light .lc-rrr-lbl { fill: #5a6270; }
+html.light .lc-rrr-end { fill: #9aa0a8; }
+html.light .wx-days { border-top-color: #e6e8eb; }
+html.light .wx-day + .wx-day { border-top-color: #eef0f3; }
+html.light .wx-cond { color: #3a4149; }
+html.light .wx-meta, html.light .wx-drain { color: #6b7280; }
+html.light .wx-note { color: #9aa0a8; }
+html.light .fx-pred { background: #fff; border-color: #e6e8eb; }
+html.light .fxp-label { color: #443d8f; }
+html.light .fxp-side { border-color: #e3e6ea; background: #faf9fd; }
+html.light .fxp-side.picked { border-color: #443d8f; background: rgba(68,61,143,.08); }
+html.light .fxp-tap { color: #443d8f; }
+html.light .fxp-vs { color: #6b7280; }
+html.light .fxp-bars { background: #e6e2f0; }
+html.light .fxp-bar-a { background: #443d8f; }
+html.light .fxp-bar-b { background: #b9b4d4; }
+html.light .fxp-count { color: #6b7280; }
+html.light .fxp-chip { background: #f2effa; color: #4a5058; border-color: #ddd8ec; }
+/* Stadium Hero header, day treatment */
+html.light .hero { background: linear-gradient(180deg,#cfcae8 0%,#ece8f6 55%,#a29bc2 56%,#867fa9 100%); }
+html.light .hero .light { background: rgba(255,255,255,.88); box-shadow: 0 0 16px rgba(255,255,255,.55); }
+html.light .hero .pole { background: rgba(60,66,72,.45); }
+html.light .hero .arch { background: rgba(255,255,255,.28); }
+html.light .hero .hcard { background: rgba(255,255,255,.92); border: 1px solid rgba(255,255,255,.6); box-shadow: 0 6px 20px rgba(30,36,42,.18); }
+html.light .hero .hchip { background: #443d8f; color: #fff; }
+/* splash screen follows the light palette */
+html.light #gss-splash { background: linear-gradient(180deg,#ece8f6 0%,#faf7f0 100%); }
+html.light #gss-splash .sp-word { color: #443d8f; }
+html.light #gss-splash .sp-bar { background: linear-gradient(90deg,transparent,#443d8f,transparent); background-size: 200% 100%; }
+html.light #gss-splash .sp-sub { color: #5a6270; }
+html.light #gss-splash .sp-tile { box-shadow: 0 12px 40px rgba(40,34,80,.18), 0 0 0 1px rgba(68,61,143,.25); }
+/* high-contrast still wins over light mode */
+html.light.hc { --dim:#3c4450; --muted:#3c4450; --ink:#000000; --text:#000000; --card:#ffffff; --line:#8f97a6; --line2:#aab2bf; }
+html.light.hc body { background: #ffffff; }
+html.light.hc .card, html.light.hc .status, html.light.hc .players { box-shadow: none; }
+
+/* Stadium Hero shell + landing card, day treatment */
+html.light .hero-shell { background:linear-gradient(180deg,#cfcae8 0%,#ece8f6 100%); }
+html.light .hero-land { background:linear-gradient(180deg,#ece8f6 0%,#a29bc2 55%,#867fa9 100%); }
+html.light .hero .htour { color:#5a6270; }
+html.light .hero .hscore { color:#22262b; }
+html.light .hero .hstatus { color:#5a6270; border-top-color:#e3e6ea; }
+
+/* Stadium Hero v2, day: bottom nav */
+html.light .botnav { background:#fff; border-top:1px solid #e6e8eb; }
+html.light .botnav button { color:#8a9099; }
+html.light .botnav button.on { color:#22262b; }
+
+/* structured match-day weather card (Indigo day) */
+html.light .lc-card2.wx-card { background:#fff; border:1px solid #e6e8eb; box-shadow:0 1px 3px rgba(20,24,30,.07); }
+html.light .lc-card2.wx-card .wx-head { color:#22262b; }
+html.light .lc-card2.wx-card .wx-temp { color:#443d8f; }
+html.light .lc-card2.wx-card .wx-cond, html.light .lc-card2.wx-card .wx-meta { color:#5a6270; }
+html.light .lc-card2.wx-card .wx-days { border-top-color:#e3e6ea; }
+html.light .lc-card2.wx-card .wx-day { color:#22262b; }
+html.light .lc-card2.wx-card .wx-day + .wx-day { border-top-color:#eef0f3; }
+html.light .lc-card2.wx-card .wx-note { color:#8a9099; }
+
+/* opaque floating hero card in day mode: scene floodlights stay behind it,
+   never show through (one coherent stadium scene) */
+html.light .hero .hcard { background:#ffffff; }
+
+/* light-mode warnband: keep the dark-brown-on-cream warning palette - the generic
+   html.light .warn amber must not override it (Main review: orange text unreadable) */
+html.light .warn.warnband { background:#fdf1dc; color:#7c5600; }
+html.light .warn.warnband b { color:#5e4300; }
+html.light .warn.warnband .ghost { color:#4a3600; border-color:#8a6d2f; }

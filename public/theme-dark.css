@@ -1,0 +1,172 @@
+/* OUTR GSS dark theme (scorer + admin + spectator) - Indigo Stadium Hero night identity.
+   Approved palette: indigo-cream-night (user selection Nov 2 16:39, option 5 full dark). */
+@font-face { font-family: 'Anton'; src: url('fonts/Anton.ttf') format('truetype'); font-weight: 400; }
+@font-face { font-family: 'Barlow Condensed'; src: url('fonts/BarlowCondensed-SemiBold.ttf') format('truetype'); font-weight: 600; }
+@font-face { font-family: 'Barlow Condensed'; src: url('fonts/BarlowCondensed-Bold.ttf') format('truetype'); font-weight: 700; }
+@font-face { font-family: 'Inter'; src: url('fonts/Inter.ttf') format('truetype'); }
+:root {
+  --navy:#100e18; --navy2:#1d1a2b; --gold:#9a90e0; --gold2:#6e63b8;
+  --ink:#f4f2fa; --dim:#a7a2bd; --red:#ff6a5e;
+  --card:#1d1a2b; --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.07); --text:#f4f2fa;
+  --muted:#a7a2bd; --onaccent:#17142a; --goldring:rgba(154,144,224,.4);
+}
+body {
+  background: linear-gradient(180deg, #1a1630 0%, #221d3c 320px, #100e18 720px);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+}
+h1.brand, .topbar h1 { font-family: 'Anton', sans-serif; letter-spacing: 3px; font-weight: 400; color: var(--gold); }
+h1.brand span, .topbar h1 .dim { color: var(--ink); }
+h2, h3, label, .lc-title { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 1px; }
+.card, .status, .players { background: var(--card); border: 1px solid var(--line); }
+input, textarea, select { background: #17141f; border: 1px solid var(--line2); color: var(--ink); }
+input:focus, textarea:focus, select:focus { outline: 2px solid rgba(154,144,224,.4); }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid rgba(154,144,224,.55); outline-offset: 1px; border-radius: 4px; }
+.primary { background: linear-gradient(180deg, #b7b0f2 0%, #9a90e0 55%, #7f75d6 100%); color: #17142a; font-family: 'Barlow Condensed', sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+.ghost { background: transparent; color: var(--dim); border: 1px solid var(--line2); }
+.pbtn { background: linear-gradient(180deg, #b7b0f2 0%, #9a90e0 55%, #7f75d6 100%); color: #17142a; font-family: 'Barlow Condensed', sans-serif; letter-spacing: .5px; }
+.pbtn:active { background: #7f75d6; }
+.pbtn.x { background: var(--navy2); color: var(--ink); border: 1px solid var(--line2); }
+.pbtn.six { background: #1d5c33; color: #d8ffe8; }
+.pbtn.out { background: #6e2018; color: #ffd9d4; }
+.pbtn.undo { background: transparent; color: var(--dim); border: 1px dashed var(--line2); }
+.pbtn.sel { outline: 3px solid var(--gold); }
+.tabs button { background: var(--navy2); color: var(--dim); border: 1px solid var(--line2); }
+.tabs button.on, .tabs button.tab.sel { background: linear-gradient(180deg,#b7b0f2,#9a90e0); color: #17142a; font-weight: 700; }
+.chip { background: var(--navy2); border: 1px solid var(--line2); color: var(--ink); }
+.chip.w { background: #6e2018; border-color: #6e2018; color: #ffd9d4; }
+.prow { border-bottom: 1px solid var(--line2); }
+.prow.strike { color: var(--gold); }
+.s-team { color: var(--gold); }
+.s-team span { color: var(--dim); }
+.s-score { font-family: 'Anton', sans-serif; color: var(--ink); }
+.s-chase { color: var(--gold); }
+.err { background: rgba(255,106,94,.12); color: #ffb3ac; border: 1px solid rgba(255,106,94,.4); }
+.err .ghost { color:#ffd7d3; border-color:rgba(255,106,94,.75); background:rgba(255,106,94,.22); margin-top:0; }
+.ok { background: rgba(87,217,138,.12); color: #57d98a; border: 1px solid rgba(87,217,138,.4); }
+.warn { color: #ffb454; }
+.dim { color: var(--dim); }
+table th { color: var(--dim); }
+table th, table td { border-bottom: 1px solid var(--line2); }
+.sheet { background: #100e18; border: 1px solid var(--line); }
+.sheet-bg { background: rgba(6,5,12,.7); }
+.step { background: var(--navy2); border-color: var(--line2); color: var(--dim); }
+.step.on { background: var(--gold); border-color: var(--gold); color: #17142a; }
+.step.done { background: rgba(87,217,138,.15); border-color: #57d98a; color: #57d98a; }
+.stepline { background: var(--line2); }
+.xirow { background: #17141f; border: 1px solid var(--line2); color: var(--ink); }
+.xirow.on { border-color: var(--gold); background: rgba(154,144,224,.12); }
+.xiname { color: var(--ink); }
+.xicount, .xicheck { color: var(--gold); }
+.side-name { color: var(--gold); }
+.point-btn .point-label { font-family: 'Anton', sans-serif; }
+.note { color: var(--dim); }
+.row { border-bottom: 1px solid var(--line2); }
+.row button, .row select { background: var(--navy2); color: var(--ink); border: 1px solid var(--line2); }
+.row button.primary { background: linear-gradient(180deg,#b7b0f2,#9a90e0); color: #17142a; border: none; }
+.pill { background: var(--navy2); border: 1px solid var(--line2); color: var(--ink); }
+a { color: var(--gold); }
+/* pad grouping + destructive separation */
+.dangerzone { margin-top:18px; border-top:1px dashed var(--line2); padding-top:12px; }
+.ghost.danger { color:#ffb3ac; border-color:rgba(255,106,94,.4); }
+.pbtn.undo { color:var(--ink); border:1px solid var(--line); background:var(--navy2); }
+
+/* accessibility contrast pass: status text must read on night cards */
+body .lc-conn.ok, body .lc-fresh { color:#63d68b; }
+body .lc-conn.bad, body .lc-stale { color:#e8b04b; }
+body span.ok { color:#63d68b; }
+body .warn { color:#e8b04b; }
+
+/* item 156: high-contrast mode (toggled per device, stored in localStorage bc-hc). */
+html.hc body { background: #060510; }
+html.hc { --dim:#d6d2ea; --muted:#d6d2ea; --ink:#ffffff; --text:#ffffff; --card:#14111f;
+  --line:rgba(154,144,224,.6); --line2:rgba(154,144,224,.45); }
+html.hc .card, html.hc .status, html.hc .players { background: #14111f; backdrop-filter: none; }
+html.hc input, html.hc textarea, html.hc select { background: #060510; border-color: var(--line); }
+html.hc .ghost { color: var(--ink); border-color: var(--line); }
+html.hc .lc-sub, html.hc .dim { color: #d6d2ea !important; }
+/* required-rate graph labels */
+.lc-rrr-lbl { fill:#cfcaec; font-size:10px; }
+.lc-best td { color:#8fd694; }
+.lc-rrr-end { fill:#6b6390; }
+
+.wx-days { border-top-color: rgba(255,255,255,.12); }
+.wx-day + .wx-day { border-top-color: rgba(255,255,255,.08); }
+.wx-cond { color: #cfcaec; }
+.wx-meta, .wx-drain { color: #a7a2bd; }
+.wx-note { color: #7d7894; }
+
+.fx-pred { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.09); }
+.fxp-label { color: #b7b0f2; }
+.fxp-side { border-color: rgba(255,255,255,.12); background: rgba(255,255,255,.03); }
+.fxp-side.picked { border-color: #9a90e0; background: rgba(154,144,224,.12); }
+.fxp-tap { color: #b7b0f2; }
+.fxp-vs { color: #a7a2bd; }
+.fxp-bars { background: rgba(255,255,255,.08); }
+.fxp-bar-a { background: #9a90e0; }
+.fxp-bar-b { background: #6b6390; }
+.fxp-count { color: #a7a2bd; }
+.fxp-chip { background:rgba(255,255,255,.08); color:#cfcaec; border-color:rgba(255,255,255,.18); }
+
+/* Stadium Hero header (spectator home hero block rendered by spectator.js) */
+.hero { position:relative; overflow:hidden; background:linear-gradient(180deg,#1a1630 0%,#221d3c 55%,#282244 56%,#1e1a34 100%); }
+.hero .light { position:absolute; top:66px; width:34px; height:22px; border-radius:7px; background:rgba(255,255,255,.95); box-shadow:0 0 22px rgba(255,255,255,.85); }
+.hero .l1 { left:52px; } .hero .l2 { right:52px; }
+.hero .pole { position:absolute; top:88px; width:4px; height:150px; background:rgba(255,255,255,.28); }
+.hero .p1 { left:67px; } .hero .p2 { right:67px; }
+.hero .arch { position:absolute; left:-60px; right:-60px; bottom:-150px; height:260px; border-radius:50%; background:rgba(255,255,255,.10); }
+.hero .hcard { background:#252138; border:1px solid rgba(255,255,255,.09); border-radius:18px; box-shadow:0 10px 28px rgba(0,0,0,.5); }
+.hero .hchip { display:inline-block; background:#37317a; color:#fff; font-size:9.5px; font-weight:800; letter-spacing:1.6px; padding:4px 10px; border-radius:999px; }
+
+/* Stadium Hero shell + landing card (implementation wiring) */
+.hero-shell { position:relative; overflow:hidden; background:linear-gradient(180deg,#1a1630 0%,#221d3c 100%); }
+.hero-shell .lc-header { position:relative; z-index:2; }
+.hero-shell .light { top:10px; }
+.hero-shell .pole { top:30px; height:70px; }
+.hero-land { position:relative; overflow:hidden; background:linear-gradient(180deg,#221d3c 0%,#282244 45%,#1e1a34 100%); padding:20px 18px 24px; margin:10px 0 16px; }
+.hero-land .arch { bottom:-200px; }
+.hero .hcard { position:relative; z-index:2; padding:16px; text-align:center; max-width:430px; margin:0 auto; }
+.hero .htour { font-size:11px; color:#a7a2bd; margin-top:8px; letter-spacing:1px; text-transform:uppercase; }
+.hero .hscore { font-family:'Anton',sans-serif; font-size:34px; font-weight:400; margin-top:6px; color:#f4f2fa; }
+.hero .hstatus { font-size:12px; color:#a7a2bd; margin-top:10px; border-top:1px solid rgba(255,255,255,.14); padding-top:8px; }
+.hero .hchip { font-family:'Barlow Condensed',sans-serif; }
+
+/* Stadium Hero v2: unified 480-column scene + featured-match card + bottom nav */
+.hero-shell { max-width:480px; margin:0 auto; }
+.hero-land { margin:0 0 16px; }
+.hero .hscore { font-family:Georgia,'Times New Roman',serif; font-weight:700; }
+.botnav { position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:100%; max-width:480px; background:#1d1a2b; border-top:1px solid rgba(255,255,255,.08); display:flex; justify-content:space-around; padding:11px 0 calc(11px + env(safe-area-inset-bottom)); z-index:50; font-family:'Barlow Condensed',sans-serif; font-size:12px; font-weight:600; letter-spacing:.6px; text-transform:uppercase; }
+.botnav button { background:none; border:none; color:#a7a2bd; font:inherit; padding:4px 8px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:3px; }
+.botnav button svg { width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.pf-avatar { width:44px; height:44px; border-radius:50%; background:var(--gold); color:#1a1405; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:18px; flex:0 0 auto; }
+.pf-name { font-weight:700; font-size:16px; font-family:Barlow,sans-serif; text-transform:none; letter-spacing:0; }
+.botnav button.on { color:#f4f2fa; }
+#live-body { padding-bottom:96px; }
+
+/* hero column alignment on wide screens */
+#lc-hero { max-width:480px; margin:0 auto; }
+
+/* unified landing scene: shell header hides its floodlight set on landing so
+   only the hero-land set renders (one coherent stadium scene, approved mockup) */
+.hero-shell.no-lights .light, .hero-shell.no-lights .pole { display:none; }
+
+/* structured match-day weather card (Indigo night) */
+.lc-card2.wx-card { background:#252138; border:1px solid rgba(255,255,255,.09); border-radius:14px; padding:14px 16px; margin:8px 0 16px; }
+.lc-card2.wx-card .wx-head { color:#f4f2fa; }
+.lc-card2.wx-card .wx-temp { color:#9a90e0; }
+.lc-card2.wx-card .wx-cond, .lc-card2.wx-card .wx-meta { color:#a7a2bd; }
+.lc-card2.wx-card .wx-days { border-top-color:rgba(255,255,255,.12); }
+.lc-card2.wx-card .wx-day { color:#e8e6f2; }
+.lc-card2.wx-card .wx-day + .wx-day { border-top-color:rgba(255,255,255,.08); }
+.lc-card2.wx-card .wx-note { color:#7d7894; }
+
+/* five-item bottom navigation fit */
+.botnav { font-size:11px; }
+.botnav button { padding:4px 4px; }
+
+/* landing scene: hero-land poles continue the header poles (heads live in the
+   header only) so there is exactly one set of glowing floodlights */
+.hero-land .pole { top:0; height:190px; }
+.hero-land .light { display:none; }

@@ -1,0 +1,11 @@
+-- 86/87 hardening r3 (Main release review): bracket source revision.
+-- Single global row; rev is bumped by every audited mutation that can change
+-- bracket resolution inputs (match.*, points.*, bracket.*, fixture(s).*,
+-- teams.*, import.*, edition., tournament. actions - see audit()). Global by
+-- design: over-invalidation across editions only forces a fresh preview.
+-- The generate write is CONDITIONAL on this revision being unchanged since
+-- resolution, so a source/config change racing the write makes it a no-op
+-- instead of writing from stale resolution.
+-- Apply once: npx wrangler d1 execute <db> --remote --file=migrations/0003-bracket-rev.sql
+-- Rollback: DROP TABLE IF EXISTS bracket_source_rev;
+CREATE TABLE IF NOT EXISTS bracket_source_rev (id TEXT PRIMARY KEY, rev INTEGER NOT NULL DEFAULT 0);

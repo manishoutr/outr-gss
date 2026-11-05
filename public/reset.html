@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<title>OUTR GSS - Reset password</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="logos/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="logos/outr-gss-180.png">
+<link rel="stylesheet" href="styles.css?v=1793786081">
+<script>var h=document.documentElement;h.classList.add("light");try{if(localStorage.getItem("gss-theme")==="dark")h.classList.remove("light");if(localStorage.getItem("bc-hc")==="1")h.classList.add("hc");}catch(e){}</script>
+<link rel="stylesheet" href="theme-dark.css?v=1793786081">
+<link rel="stylesheet" href="theme-light.css?v=1793786081">
+</head>
+<body>
+<div class="wrap">
+  <h1 class="brand">OUTR <span>GSS</span></h1>
+  <h2>Reset password</h2>
+  <div id="r-err" class="err" style="display:none"></div>
+  <div id="r-form" class="card" style="display:none">
+    <label for="r-p1">New password</label>
+    <input id="r-p1" type="password" autocomplete="new-password">
+    <label for="r-p2">Confirm new password</label>
+    <input id="r-p2" type="password" autocomplete="new-password">
+  </div>
+  <button class="primary big" id="r-go" style="display:none">Set new password</button>
+  <div id="r-done" class="card" style="display:none">
+    <p style="margin:0 0 8px">Your password has been updated. Any other signed-in devices were signed out. Continue to sign in or complete two-factor verification.</p>
+  </div>
+  <button class="primary big" id="r-home" style="display:none" onclick="location.href='/'">Continue</button>
+  <p class="note">Email reset links work once and expire after 30 minutes. Organizer-issued links may last up to 24 hours. Need a new one? Request another email link or ask an organizer.</p>
+</div>
+<script>
+(function () {
+  var code = '';
+  try { code = new URLSearchParams(location.search).get('code') || ''; } catch (e) {}
+  var err = document.getElementById('r-err'), form = document.getElementById('r-form'),
+      go = document.getElementById('r-go'), done = document.getElementById('r-done'),
+      home = document.getElementById('r-home');
+  function fail(t) { err.textContent = t; err.style.display = 'block'; }
+  if (!code) { fail('This reset link is incomplete. Ask an organizer for a new reset link.'); }
+  else { form.style.display = 'block'; go.style.display = 'block'; }
+  go.onclick = function () {
+    err.style.display = 'none';
+    var p1 = document.getElementById('r-p1').value, p2 = document.getElementById('r-p2').value;
+    if (p1.length < 8) { fail('Password must be at least 8 characters.'); return; }
+    if (p1 !== p2) { fail('The two passwords do not match.'); return; }
+    go.disabled = true;
+    fetch('/api/set-password', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: code, password: p1 }) })
+      .then(function (r) {
+        if (r.ok) { document.getElementById('r-p1').value='';document.getElementById('r-p2').value='';history.replaceState(null,'','/reset.html'); form.style.display = 'none'; go.style.display = 'none'; done.style.display = 'block'; home.style.display = 'block'; return; }
+        go.disabled = false;
+        return r.text().then(function (t) {
+          if (r.status === 410) fail('This reset link has expired. Ask an organizer for a new one.');
+          else if (r.status === 403) fail('This reset link is invalid or was already used. Ask an organizer for a new one.');
+          else fail(t || 'Could not set the password - try again.');
+        });
+      })
+      .catch(function () { go.disabled = false; fail('No connection - check your network and try again.'); });
+  };
+})();
+</script>
+</body>
+</html>

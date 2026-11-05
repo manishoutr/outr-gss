@@ -1,0 +1,196 @@
+
+== A. Public website and spectator experience ==
+1. Public access without login, installable as a PWA
+2. Homepage: what is live now, what is coming up, what happened recently
+3. Live matches always get visual priority over static content
+4. Live banner with animated LIVE indicator and last-updated timestamp
+5. Dedicated shareable URL for every match (match centre)
+6. Match centre tabs: Live, Scorecard, Commentary, Squads, Statistics
+7. Cricket match header: team logos, score, overs, run rate, innings status, target and required rate
+8. Live match info: current partnership, bowler, last six deliveries, recent over summary, fall of wickets
+9. Ball-by-ball event feed generated from scoring events
+10. Optional manual commentary added by the scorer
+11. Previous matches: final score, complete scorecard, fall of wickets, batting and bowling figures, summary, winning margin - nothing disappears after completion
+12. Player of the match shown on completed matches
+13. Points table calculated automatically (P, W, L, T, NR, Pts, NRR): win 2 points, tie 1 each, no-result 1 each, loss 0; ranked by points, then NRR, then configured tie-breakers; NRR on actual legal balls with correct all-out handling
+14. Fixtures with calendar and list views, filtered by sport, date, team, status
+15. Rescheduled and postponed labels on fixtures
+16. QR code on each match opening its live scoreboard instantly
+17. Team pages: logo, squad, captain and vice-captain, performance, match history, points and ranking
+18. Player profiles: photo, jersey number, role, team, participation history, statistics, achievements
+19. Public statistics page (tournament leaderboards)
+20. Archives section for previous editions, read-only
+21. Bottom navigation on mobile; sidebar navigation on desktop
+22. Match search and global search across teams, players, fixtures
+23. Favourite teams and players with a personalized homepage
+24. Recently viewed matches
+25. Share live score: a link whose recipient sees the match instantly, no login
+26. Shareable scorecard graphics for social media
+27. Tournament rulebook section
+28. Announcements and tournament updates shown on the public site
+29. Weather information for match-day planning
+30. Venue maps
+31. Low-bandwidth mode
+32. Local time display
+
+== B. Cricket scoring engine ==
+33. Ball-by-ball scoring buttons: 0, 1, 2, 3, 4, 6, wicket
+34. Extras: wide, no-ball, bye, leg-bye, penalty runs
+35. All dismissal types (caught, bowled, LBW, run out, stumping, hit wicket, and more)
+36. Wides and no-balls with additional runs; run-outs on wides and no-balls
+37. Free hit support
+38. Automatic strike rotation and end-of-over striker switching
+39. Undo last delivery
+40. Edit a previous delivery, with the correction logged
+41. Event-based engine: every ball an immutable event; corrections are logged reversals, never silent overwrites
+42. Automatic calculations per ball: totals, batter runs, extras, legal balls, overs, strike rate, economy, partnership, current and required run rate, innings status
+43. Playing XI selection for both teams before the match
+44. Opening batters and opening bowler selection
+45. Overs configurable before the match and locked once play starts (admin may authorize exceptional changes with an audit trail)
+46. Toss recorded as a proper event: winner and bat/bowl decision
+47. Retired hurt and retired out recording
+48. Substitutions (injury, concussion) with participation tracking, where the tournament rules permit
+49. Incoming batter and bowler changes during the match
+50. Super overs
+51. Rain interruptions, reduced overs and revised targets (DLS as a separately configurable rules module)
+52. Innings declarations, forfeits and walkovers
+53. Abandoned matches and incomplete innings
+54. Match completion: automatic result, winning margin, final scorecard, standings and NRR update, player statistics update
+55. Match state machine: upcoming, toss, live, innings break, completed, published, plus postponed, abandoned, interrupted
+56. Confirmation before ending an innings
+57. Quick correction of the previous over
+58. Scoring speed and latency indicators for the scorer
+59. Configurable scoring rules for different cricket formats
+60. Internal scorer notes attached to deliveries, never published to spectators
+61. Match statistics: partnerships and breakdowns, fall of wickets with over and score, over-by-over progression, run distribution (1s-6s), dot-ball percentage, batter versus bowler, maiden overs, extras breakdown, required-rate graph, powerplay statistics if applicable, highest partnerships
+
+== C. Other sports ==
+62. Badminton: singles and doubles, point-by-point live scoring, service indicator, set-wise score, configurable format (best of three, standard 21-point system), automatic set and match completion, match history
+63. Carrom: board-wise scoring, points and penalties, winner determination, result history
+64. Chess: pairings, White/Black assignment, win/loss/draw, configurable points, round-wise results, standings, knockout or round-robin support
+65. Sport-specific rules configurable per tournament, never hardcoded
+
+== D. Scorer application and accounts ==
+66. Scorer registration with name, email and mobile number
+67. Admin approval queue: approve or reject registrations
+68. Approved scorers can score any match
+69. Scorer dashboard: available, upcoming, live and recently completed matches
+70. Single active scoring controller per match (two scorers can never overwrite each other)
+71. Admin-authorized scoring handover between scorers
+72. Match state recovery after browser refresh or reconnection
+73. Offline scoring: events queued locally in order, synchronized on reconnect, conflicts flagged for resolution
+74. Connection status, offline indicator and last-synchronized time
+75. Large one-hand scoring controls with minimal navigation
+76. Keyboard shortcuts for desktop scorers
+77. Scorer activity history
+78. Force logout and session revocation by admin
+79. Secure authentication: email/OTP recommended for scorers, two-factor for admins
+
+== E. Tournament management and fixtures ==
+80. Match scheduling: date, time, venue and playing-area assignment
+81. Multiple playing areas with simultaneous matches inside one venue
+82. Postponement and rescheduling without losing match history
+83. Match abandonment recording
+84. Manual fixture creation for non-standard formats
+85. Tournament formats: league, round-robin, group stage, knockout, double elimination, league plus knockout, Swiss
+86. Automatic progression: standings, qualifiers, semifinal and final generation, bracket updates
+87. Qualification and tie-break rules configurable per tournament
+88. Walkovers and withdrawals handled in progression
+89. Pre-match readiness checklist
+90. Match officials recorded on the match (no official accounts)
+91. Tournament creation workflow: name, branding, dates, sports, rules, teams, fixtures, sponsors
+92. Multi-edition support: one active tournament, previous editions preserved permanently and read-only
+
+== F. Admin dashboard and operations ==
+93. Overview dashboard: teams, players, matches scheduled/live/completed, pending scorers, recent activity, platform health
+94. Operations Command Centre: every playing area and its status, live matches, active scorers and their connectivity, delays, upcoming fixtures, display status, pending result approvals, emergency controls
+95. Match control: start, pause, resume, suspend, finalize
+96. Emergency controls: postpone, abandon, lock scoring, reopen a completed match, reassign scorer, force logout
+97. Result approval before a match is published as official; publish and unpublish
+98. Correction of published results with authorization
+99. Manual points-table correction with a recorded reason
+100. Global tournament pause
+101. Approval of scorer-requested score corrections
+102. Audit log of every important action: old and new values, user, timestamp, reason
+103. Scorer management: approve, revoke, password reset, active sessions
+104. Team management: create teams, logos and details
+105. Player management: profiles and squads
+106. Bulk uploads: teams via CSV/Excel, squads via CSV/Excel, photos via ZIP, logos via ZIP, fixtures via CSV
+107. Player roster verification and eligibility approval before participation
+108. Squad submission, approval and locking; duplicate player detection; transfer restrictions
+109. Sports management: enable sports and configure their rules
+110. Display control: manage LED and projector screens, each controlled independently, saved presets per area
+111. Announcements publishing
+112. Reports centre filtered by edition, sport, team, player and match
+113. Exports in PDF, Excel and CSV: scorecards, leaderboards, fixtures, results, points table, scorer activity, tournament summary
+114. System health and connectivity dashboard
+115. Match activity timeline
+
+== G. Display, LED and broadcast ==
+116. Dedicated full-screen display mode for projectors, LED screens and TVs
+117. Live scoreboard layout: logos, score, overs, batters, bowler, last six balls, run rates
+118. Team comparison layout: score versus target, match situation, statistics
+119. Results layout: winner, final scores, winning margin, player of the match
+120. Animations: wicket, four, six, innings break, match won - reusing the auction software transition language
+121. Team and player introductions and match-start countdown
+122. Tournament ticker for announcements and updates
+123. Emergency overlay for rain delays and other notices
+124. Sponsor rotation and scheduled advertisement slides on displays
+125. Multi-screen control: each display shows different content, all controlled from one panel
+126. Configurable 16:9 and 4:3 layouts with a high-contrast display theme
+
+== H. Statistics, leaderboards and analytics ==
+127. Batting leaderboard: runs, average, strike rate, highest scores
+128. Bowling leaderboard: wickets, economy, best figures
+129. Player of the tournament leaderboard
+130. Head-to-head team comparison and win percentages
+131. Tournament analytics: total runs, boundaries, wickets, average scores, trends
+132. Operational reports: scorer activity, corrections, match delays, scoring sessions, incidents
+
+== I. Notifications and fan engagement ==
+133. In-app notification centre
+134. Push notifications: match starting, wickets, results, schedule changes, announcements
+135. Follow favourite teams and matches with team-specific notifications
+136. Optional WhatsApp announcements through an approved integration
+137. Match predictions
+138. Player of the match and tournament MVP voting, with eligibility limits and anti-duplicate controls
+139. Fan polls
+
+== J. Reliability, offline and data ==
+140. Automatic saving after every delivery plus a local scoring backup
+141. Server-side event persistence with periodic match-state snapshots
+142. Rebuild any match from its event history
+143. Automatic reconnection for scorers and spectators
+144. Duplicate-submission prevention with idempotency keys and event sequence numbers
+145. Automated database backups, point-in-time recovery and periodic recovery tests
+146. Exportable tournament data
+147. Error and latency monitoring
+148. Load testing for 1,000+ concurrent spectators
+149. Testing under real ground network conditions, not just broadband
+150. Staging environment separate from production tournament data
+151. Documented disaster-recovery procedure
+
+== K. Design, accessibility and UX ==
+152. Auction-software visual identity kept minimal: navy and gold, Anton headlines, condensed labels, Inter body
+153. Themes: light public, dark scorer, dark admin, high-contrast LED
+154. Optional dark mode on the public site
+155. Skeleton loading, empty states, clear error messages
+156. High-contrast mode, readable fonts, accessible colour combinations - status never shown by colour alone
+157. Screen-reader labels and keyboard navigation
+158. Haptic feedback where supported
+159. Smooth, purposeful micro-interactions
+
+== L. Security and permissions ==
+160. Role-based access control: Super Admin, Tournament Admin, Match Manager, Approved Scorer, Public
+161. Password hashing and secure session handling
+162. Rate limiting and input validation on every API
+163. Admin two-factor authentication
+164. Server-side permission validation on every write; spectators can never modify match data
+165. Protection against unauthorized result manipulation
+166. Privacy: minimal personal data collection; private registration details never become public profile fields
+167. Secure file uploads and encrypted network communication
+
+== M. Sponsorship and financial (marked optional in your messages) ==
+168. Sponsor profiles and logos with placements across homepage, match pages and displays
+169. Advertisement scheduling and sponsor visibility reports
+170. Tournament expense tracking, prize distribution records, registration fee tracking

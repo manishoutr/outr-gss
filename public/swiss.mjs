@@ -1,0 +1,13 @@
+/* Even-field Swiss. Deterministic score-nearest perfect matching, never repeat opponents.
+   No byes, color balancing or head-to-head invented; tied scores use seed order. */
+export function swissRound(teamIds,history=[],maxRounds){
+ if(!Array.isArray(teamIds)||teamIds.length<4||teamIds.length>32||teamIds.length%2||new Set(teamIds).size!==teamIds.length)throw Error('Swiss requires an even field of 4 to 32 distinct teams. Byes are not assigned.');
+ const total=maxRounds==null?Math.ceil(Math.log2(teamIds.length)):Number(maxRounds);if(!Number.isInteger(total)||total<1||total>Math.min(7,teamIds.length-1))throw Error('Swiss rounds must be 1 to '+Math.min(7,teamIds.length-1)+'.');
+ const scores=Object.fromEntries(teamIds.map(id=>[id,0])),played=new Set(),rounds=new Map();
+ for(const f of history){if(!Number.isInteger(f.round)||f.round<1||!teamIds.includes(f.team_a)||!teamIds.includes(f.team_b)||f.team_a===f.team_b||!['a','b','draw'].includes(f.outcome))throw Error('Every prior Swiss match needs an approved, valid result for these exact teams.');const pair=[f.team_a,f.team_b].sort().join('|');if(played.has(pair))throw Error('Prior Swiss history repeats an opponent.');played.add(pair);const seen=rounds.get(f.round)||new Set();if(seen.has(f.team_a)||seen.has(f.team_b))throw Error('A team appears twice in a Swiss round.');seen.add(f.team_a);seen.add(f.team_b);rounds.set(f.round,seen);if(f.outcome==='draw'){scores[f.team_a]+=.5;scores[f.team_b]+=.5;}else scores[f.outcome==='a'?f.team_a:f.team_b]++;}
+ const prior=rounds.size;if([...rounds].some(([r,ids])=>r>prior||ids.size!==teamIds.length))throw Error('Finish and approve every match in all previous Swiss rounds first.');
+ const round=prior+1;if(round>total)throw Error('All configured Swiss rounds are already scheduled and completed.');
+ const ranked=teamIds.slice().sort((a,b)=>scores[b]-scores[a]||teamIds.indexOf(a)-teamIds.indexOf(b));let nodes=0;
+ function pair(ids){if(!ids.length)return[];if(++nodes>100000)throw Error('Pairing search limit reached; reduce the field or review manually.');const a=ids[0],candidates=ids.slice(1).filter(b=>!played.has([a,b].sort().join('|'))).sort((b,c)=>Math.abs(scores[a]-scores[b])-Math.abs(scores[a]-scores[c])||ranked.indexOf(b)-ranked.indexOf(c));for(const b of candidates){const rest=pair(ids.filter(x=>x!==a&&x!==b));if(rest)return[[a,b],...rest];}return null;}
+ const pairs=pair(ranked);if(!pairs)throw Error('No repeat-free Swiss pairing is possible for this field and history.');return{round,total,pairs,scores,note:'Manual organizer seeding breaks equal scores. Score-nearest repeat-free pairing, no automatic byes; every previous result must be approved. Not FIDE/Dutch Swiss.'};
+}

@@ -1,0 +1,21 @@
+{
+  "name": "OUTR GSS",
+  "short_name": "OUTR GSS",
+  "start_url": "/live",
+  "display": "standalone",
+  "background_color": "#0d1530",
+  "theme_color": "#0d1530",
+  "description": "OUTR GSS - live scores, fixtures, points tables and statistics for OUTR student sports tournaments.",
+  "icons": [
+    {
+      "src": "logos/outr-gss-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logos/outr-gss-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>OUTR GSS - Scorer</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="logos/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="logos/outr-gss-180.png">
+<link rel="stylesheet" href="styles.css?v=1793786081">
+<script>var h=document.documentElement;h.classList.add("light");try{if(localStorage.getItem("gss-theme")==="dark")h.classList.remove("light");if(localStorage.getItem("bc-hc")==="1")h.classList.add("hc");}catch(e){}</script>
+  <link rel="stylesheet" href="theme-dark.css?v=1793786081">
+  <link rel="stylesheet" href="theme-light.css?v=1793786081">
+<style>
+#gss-splash{position:fixed;inset:0;z-index:9999;background:radial-gradient(900px 500px at 50% 30%,#282244 0%,#1a1630 55%,#0d0b14 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .35s ease}
+#gss-splash.sp-out{opacity:0;pointer-events:none}
+#gss-splash .sp-tile{width:96px;height:96px;border-radius:24px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 40px rgba(0,0,0,.45),0 0 0 1px rgba(154,144,224,.3);animation:sp-pop .55s cubic-bezier(.2,1.4,.4,1) both}
+#gss-splash .sp-tile img{width:84px;height:84px;object-fit:contain;border-radius:18px}
+#gss-splash .sp-word{margin-top:18px;font-family:Anton,'Barlow Condensed',sans-serif;font-size:30px;letter-spacing:6px;color:#9a90e0;animation:sp-rise .5s .18s ease-out both}
+#gss-splash .sp-bar{margin-top:10px;height:3px;width:120px;border-radius:2px;background:linear-gradient(90deg,transparent,#9a90e0,transparent);background-size:200% 100%;animation:sp-sheen 1.1s .3s linear both}
+#gss-splash .sp-sub{margin-top:10px;font-size:12px;letter-spacing:3px;color:#a7a2bd;text-transform:uppercase;animation:sp-rise .5s .3s ease-out both}
+@keyframes sp-pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes sp-rise{0%{transform:translateY(10px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes sp-sheen{0%{background-position:120% 0;opacity:0}20%{opacity:1}100%{background-position:-120% 0;opacity:1}}
+html.light #gss-splash{background:radial-gradient(900px 500px at 50% 30%,#f4f1fb 0%,#ece8f6 55%,#faf7f0 100%)}
+html.light #gss-splash .sp-word{color:#443d8f}
+html.light #gss-splash .sp-sub{color:#5b6474}
+html.light #gss-splash .sp-bar{background:linear-gradient(90deg,transparent,#443d8f,transparent);background-size:200% 100%}
+@media (prefers-reduced-motion:reduce){#gss-splash .sp-tile,#gss-splash .sp-word,#gss-splash .sp-bar,#gss-splash .sp-sub{animation:none}}
+</style>
+</head>
+<body>
+<div id="gss-splash" aria-hidden="true">
+  <div class="sp-tile"><img src="logos/outr-gss-512.png" alt=""></div>
+  <div class="sp-word">OUTR GSS</div>
+  <div class="sp-bar"></div>
+  <div class="sp-sub">Games &amp; Sports</div>
+</div>
+<script>(function(){var s=document.getElementById('gss-splash');if(!s)return;var t0=Date.now(),gone=false;function out(){if(gone)return;gone=true;s.classList.add('sp-out');setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},420)}function done(){out()}if(document.readyState==='complete')done();else window.addEventListener('load',done);setTimeout(out,1800)})();</script>
+<div id="app"></div>
+<script src="edition.js?v=1793786081"></script>
+<script src="engine.js?v=1793786081"></script>
+<script src="dls.js?v=1793786081"></script>
+<script src="badminton.js?v=1793786081"></script>
+<script src="rally.js?v=1793786081"></script>
+<script src="basketball.js?v=1793786081"></script>
+<script src="kabaddi.js?v=1793786081"></script>
+<script src="khokho.js?v=1793786081"></script>
+<script src="app.js?v=1793786081"></script>
+<script src="hold.js?v=1793786081"></script>
+<script src="lineup-ui.js?v=1793786081"></script>
+<script src="sports.js?v=1793786081"></script>
+<script src="sports2.js?v=1793786081"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});</script>
+</body>
+</html>

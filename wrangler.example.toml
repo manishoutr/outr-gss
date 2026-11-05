@@ -1,0 +1,49 @@
+name = "bijaycup-live"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+account_id = "<your-cloudflare-account-id>"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[vars]
+MAIL_PROVIDER = "brevo"
+MAIL_FROM_EMAIL = "sports.secretary@outr.ac.in"
+MAIL_FROM_NAME = "OUTR GSS"
+MAIL_RESET_ORIGIN = "https://bijaycup-live.bijaycup.workers.dev"
+VAPID_PUBLIC_KEY = "<your-vapid-public-key>"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bijaycup-db"
+database_id = "<your-d1-database-id>"
+
+[durable_objects]
+bindings = [{ name = "ROOM", class_name = "MatchRoom" }]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["MatchRoom"]
+
+[triggers]
+crons = ["53 18 * * *"]
+
+[env.staging]
+name = "bijaycup-live-staging"
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "bijaycup-db-staging"
+database_id = "<your-staging-d1-database-id>"
+
+[env.staging.durable_objects]
+bindings = [{ name = "ROOM", class_name = "MatchRoom" }]
+
+[env.staging.vars]
+MAIL_PROVIDER = "brevo"
+MAIL_FROM_EMAIL = "sports.secretary@outr.ac.in"
+MAIL_FROM_NAME = "OUTR GSS"
+MAIL_RESET_ORIGIN = "https://bijaycup-live-staging.bijaycup.workers.dev"
+VAPID_PUBLIC_KEY = "<your-staging-vapid-public-key>"
+ENV_NAME = "staging"

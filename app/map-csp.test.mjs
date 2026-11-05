@@ -1,0 +1,4 @@
+import fs from 'node:fs';import assert from 'node:assert';import vm from 'node:vm';
+const src=fs.readFileSync(new URL('../src/worker.js',import.meta.url),'utf8'),a=src.indexOf('function harden('),z=src.indexOf('/* content hash',a);const fn=vm.runInNewContext('('+src.slice(a,z)+')',{Response});let r=fn(new Response('x',{headers:{'content-type':'text/html'}}));const c=r.headers.get('content-security-policy');assert(c.includes('frame-src https://www.openstreetmap.org;'));assert(c.includes("default-src 'self'"));assert(c.includes("frame-ancestors 'self'"));assert(!c.includes('frame-src *'));assert(!fn(new Response('{}',{headers:{'content-type':'application/json'}})).headers.has('content-security-policy'));console.log('Map frame CSP exact-origin allowlist PASS5');
+
+assert(fs.readFileSync(new URL('../public/_headers',import.meta.url),'utf8').includes('frame-src https://www.openstreetmap.org;'));console.log('Static header owning asset path PASS');
