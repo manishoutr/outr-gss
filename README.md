@@ -14,6 +14,18 @@ Live scores, fixtures, points tables and statistics for OUTR (CET Bhubaneswar) s
 - **Realtime** score updates over WebSockets (Durable Objects), push notifications (Web Push / VAPID)
 - **Tournament integrity**: audit log on all mutations, checkpoint/restore for live matches, automated rebuild verification, rate limiting
 
+## Screenshots
+
+Captured from the live deployment, showing the Bijay Cup 2026 cricket tournament on a phone. The app is a phone-first installable PWA, so it also renders in a fixed-width phone column on a desktop browser. The 2026 season is finished (the knockout final is in the scorecard shot), so the live card on the home screen is the last match left in progress in the app's data, not a game being played now.
+
+| Live scores | Points table |
+| --- | --- |
+| ![Live scores](docs/screenshots/5-home-live.png) | ![Points table](docs/screenshots/6-points.png) |
+
+| Results | Match scorecard |
+| --- | --- |
+| ![Results](docs/screenshots/7-results.png) | ![Scorecard](docs/screenshots/8-scorecard.png) |
+
 ## Stack
 
 - **Cloudflare Workers** (single worker, no framework) + **Durable Objects** (per-tournament live room, WebSocket fan-out) + **D1 (SQLite)** for fixtures/teams/brackets + **Workers Assets** for the static PWA
